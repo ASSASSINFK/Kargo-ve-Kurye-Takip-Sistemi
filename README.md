@@ -16,7 +16,7 @@ Sistem, gereksiz veri tekrarını önleyecek şekilde (normalize) tasarlanmışt
 ## 📅 Haftalık İlerleme Raporu
 - **1. Hafta:** "SQL tablolari eklendi"
 - **2. Hafta:** "SQL Python baglantisi"
-- **3. Hafta:** 
+- **3. Hafta:** ornek veriler ve kargo listeleme ekrani eklendi
 - **4. Hafta:** 
 - **5. Hafta:** 
 - **6. Hafta:** 
