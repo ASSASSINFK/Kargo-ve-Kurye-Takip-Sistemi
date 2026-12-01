@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>LogistikSystem - Kargo Takip Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <span class="navbar-brand fw-bold">LogistikSystem — Kargo & Kurye Takip</span>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Aktif Kargo Operasyonları</h5>
+            <span class="badge bg-primary">Toplam: {{ kargolar|length }} Gönderi</span>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Takip No</th>
+                        <th>Gönderici</th>
+                        <th>Alıcı</th>
+                        <th>Tür</th>
+                        <th>Ağırlık</th>
+                        <th>Son Durum</th>
+                        <th>Son Konum / Kurye</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for k in kargolar %}
+                    <tr>
+                        <td><strong>{{ k.TrackingNumber }}</strong></td>
+                        <td>{{ k.SenderName }} <span class="badge bg-secondary">{{ k.SenderCountry }}</span></td>
+                        <td>{{ k.ReceiverName }} <span class="badge bg-secondary">{{ k.ReceiverCountry }}</span></td>
+                        <td>{{ k.ShipmentType }}</td>
+                        <td>{{ k.Weight }} kg</td>
+                        <td><span class="badge bg-info text-dark">{{ k.CurrentStatus }}</span></td>
+                        <td>{{ k.CurrentLocation }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
