@@ -1,47 +1,70 @@
+
+DELETE FROM Tracking_Logs;
+DELETE FROM Sendungen;
+DELETE FROM Kunden;
+DELETE FROM Kuriere;
+DELETE FROM Hubs;
+DELETE FROM Sendungsarten;
+DELETE FROM Statuscodes;
+DELETE FROM Laender;
+
+DBCC CHECKIDENT ('Sendungen', RESEED, 0);
+DBCC CHECKIDENT ('Tracking_Logs', RESEED, 0);
+DBCC CHECKIDENT ('Kunden', RESEED, 0);
+DBCC CHECKIDENT ('Kuriere', RESEED, 0);
+DBCC CHECKIDENT ('Hubs', RESEED, 0);
+DBCC CHECKIDENT ('Sendungsarten', RESEED, 0);
+
 -- 1. Ülkeler (Laender)
-IF NOT EXISTS (SELECT 1 FROM Laender WHERE IsoCode = 'TR') INSERT INTO Laender (IsoCode, CountryName) VALUES ('TR', 'Türkiye');
-IF NOT EXISTS (SELECT 1 FROM Laender WHERE IsoCode = 'DE') INSERT INTO Laender (IsoCode, CountryName) VALUES ('DE', 'Deutschland');
-IF NOT EXISTS (SELECT 1 FROM Laender WHERE IsoCode = 'PL') INSERT INTO Laender (IsoCode, CountryName) VALUES ('PL', 'Polen');
+INSERT INTO Laender (IsoCode, CountryName) VALUES
+('DE', 'Deutschland'),
+('GB', 'United Kingdom'),
+('NL', 'Niederlande'),
+('BS', 'Bahamas');
 
 -- 2. Durum Kodları (Statuscodes)
-IF NOT EXISTS (SELECT 1 FROM Statuscodes WHERE StatusCodeID = 100) INSERT INTO Statuscodes (StatusCodeID, Description) VALUES (100, 'Sipariş Alındı');
-IF NOT EXISTS (SELECT 1 FROM Statuscodes WHERE StatusCodeID = 200) INSERT INTO Statuscodes (StatusCodeID, Description) VALUES (200, 'Hub Merkezinde');
-IF NOT EXISTS (SELECT 1 FROM Statuscodes WHERE StatusCodeID = 300) INSERT INTO Statuscodes (StatusCodeID, Description) VALUES (300, 'Kurye Dağıtımında');
-IF NOT EXISTS (SELECT 1 FROM Statuscodes WHERE StatusCodeID = 400) INSERT INTO Statuscodes (StatusCodeID, Description) VALUES (400, 'Teslim Edildi');
+INSERT INTO Statuscodes (StatusCodeID, Description) VALUES
+(100, 'Sipariş Alındı'),
+(200, 'Hub Merkezinde'),
+(300, 'Kurye Dağıtımında'),
+(400, 'Teslim Edildi');
 
 -- 3. Kargo Türleri (Sendungsarten)
-IF NOT EXISTS (SELECT 1 FROM Sendungsarten WHERE TypeName = 'Paket') INSERT INTO Sendungsarten (TypeName) VALUES ('Paket');
-IF NOT EXISTS (SELECT 1 FROM Sendungsarten WHERE TypeName = 'Dokument') INSERT INTO Sendungsarten (TypeName) VALUES ('Dokument');
-IF NOT EXISTS (SELECT 1 FROM Sendungsarten WHERE TypeName = 'Express') INSERT INTO Sendungsarten (TypeName) VALUES ('Express');
+INSERT INTO Sendungsarten (TypeName) VALUES
+('Paket'),
+('Dokument'),
+('Express'),
+('Fracht');
 
 -- 4. Operasyon Merkezleri (Hubs)
-IF NOT EXISTS (SELECT 1 FROM Hubs WHERE HubName = 'Istanbul Lojistik Hub') INSERT INTO Hubs (HubName, IsoCode) VALUES ('Istanbul Lojistik Hub', 'TR');
-IF NOT EXISTS (SELECT 1 FROM Hubs WHERE HubName = 'Berlin Zentral Hub') INSERT INTO Hubs (HubName, IsoCode) VALUES ('Berlin Zentral Hub', 'DE');
+INSERT INTO Hubs (HubName, IsoCode) VALUES
+('Hamburg Hafen Hub', 'DE'),
+('Berlin Zentral Hub', 'DE'),
+('Bristol Maritime Hub', 'GB'),
+('Nassau Port Hub', 'BS');
 
--- 5. Müşteriler (Kunden)
-IF NOT EXISTS (SELECT 1 FROM Kunden WHERE Email = 'ahmet.yilmaz@example.com')
-    INSERT INTO Kunden (FullName, Email, Phone, IsoCode) VALUES ('Ahmet Yılmaz', 'ahmet.yilmaz@example.com', '+90 555 111 2233', 'TR');
-IF NOT EXISTS (SELECT 1 FROM Kunden WHERE Email = 'lukas.meyer@example.de')
-    INSERT INTO Kunden (FullName, Email, Phone, IsoCode) VALUES ('Lukas Meyer', 'lukas.meyer@example.de', '+49 170 4455667', 'DE');
+-- 5. Müşteriler (Kunden - Assassin's Creed & Alman İsimleri)
+INSERT INTO Kunden (FullName, Email, Phone, IsoCode) VALUES
+('Edward Kenway', 'edward.kenway@jackdaw-cargo.co.uk', '+44 117 496 0171', 'GB'),
+('Adéwalé', 'adewale@freedom-logistics.bs', '+1 242 555 0194', 'BS'),
+('Anne Bonny', 'anne.bonny@nassau-trade.bs', '+1 242 555 0148', 'BS'),
+('Lukas Meyer', 'lukas.meyer@hanse-logistik.de', '+49 40 7788991', 'DE'),
+('Hanna Schneider', 'hanna.schneider@berlin-handel.de', '+49 30 5544332', 'DE');
 
 -- 6. Kuryeler (Kuriere)
-IF NOT EXISTS (SELECT 1 FROM Kuriere WHERE VehiclePlate = '34 KRG 01')
-    INSERT INTO Kuriere (FullName, VehiclePlate, Phone) VALUES ('Mehmet Demir', '34 KRG 01', '+90 532 999 8877');
-IF NOT EXISTS (SELECT 1 FROM Kuriere WHERE VehiclePlate = 'B-LS 2026')
-    INSERT INTO Kuriere (FullName, VehiclePlate, Phone) VALUES ('Tobias Weber', 'B-LS 2026', '+49 151 7788990');
+INSERT INTO Kuriere (FullName, VehiclePlate, Phone) VALUES
+('Haytham Kenway', 'HH-HK 1725', '+49 171 8822334'),
+('Stede Bonnet', 'HB-SB 1718', '+49 160 3344556'),
+('Tobias Weber', 'B-TW 2026', '+49 151 7788990');
 
--- 7 & 8. Örnek Kargo ve İlk Hareket Logu (Sendungen + Tracking_Logs)
-IF NOT EXISTS (SELECT 1 FROM Sendungen WHERE TrackingNumber = 'LS-2026-001')
-BEGIN
-    DECLARE @SenderID INT = (SELECT TOP 1 CustomerID FROM Kunden WHERE IsoCode = 'TR');
-    DECLARE @ReceiverID INT = (SELECT TOP 1 CustomerID FROM Kunden WHERE IsoCode = 'DE');
-    DECLARE @TypeID INT = (SELECT TOP 1 TypeID FROM Sendungsarten WHERE TypeName = 'Paket');
-    DECLARE @HubID INT = (SELECT TOP 1 HubID FROM Hubs WHERE IsoCode = 'DE');
+-- 7. Örnek Gönderiler (Sendungen)
+INSERT INTO Sendungen (TrackingNumber, SenderID, ReceiverID, TypeID, Weight) VALUES
+('LS-2026-101', 1, 4, 1, 12.50), -- Edward Kenway -> Lukas Meyer
+('LS-2026-102', 2, 5, 3, 3.20),  -- Adéwalé -> Hanna Schneider
+('LS-2026-103', 3, 1, 2, 0.85);  -- Anne Bonny -> Edward Kenway
 
-    INSERT INTO Sendungen (TrackingNumber, SenderID, ReceiverID, TypeID, Weight)
-    VALUES ('LS-2026-001', @SenderID, @ReceiverID, @TypeID, 4.50);
-
-    DECLARE @NewShipmentID INT = SCOPE_IDENTITY();
-    INSERT INTO Tracking_Logs (ShipmentID, HubID, CourierID, StatusCodeID)
-    VALUES (@NewShipmentID, @HubID, NULL, 200);
-END
+-- 8. Hareket Logları (Tracking_Logs)
+INSERT INTO Tracking_Logs (ShipmentID, HubID, CourierID, StatusCodeID) VALUES
+(1, 1, NULL, 200), 
+(2, NULL, 3, 300), 
+(3, 3, NULL, 400); 

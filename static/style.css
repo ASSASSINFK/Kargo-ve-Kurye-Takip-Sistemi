@@ -1,0 +1,125 @@
+:root {
+    --bg-main: #07130d;
+    --bg-card: #0d2117;
+    --bg-card-alt: #122b1f;
+    --border-emerald: #1f4d36;
+    --accent-green: #10b981;
+    --accent-green-hover: #059669;
+    --text-main: #ecfdf5;
+    --text-muted: #86efac;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-emerald {
+    background: linear-gradient(90deg, #052e16 0%, #064e3b 100%);
+    border-bottom: 2px solid var(--accent-green);
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-emerald);
+    border-left: 4px solid var(--accent-green);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.panel-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-emerald);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.panel-header {
+    background-color: var(--bg-card-alt);
+    border-bottom: 1px solid var(--border-emerald);
+    padding: 0.9rem 1.25rem;
+    font-weight: 600;
+    color: #a7f3d0;
+}
+
+.form-control, .form-select {
+    background-color: #07170f;
+    border: 1px solid var(--border-emerald);
+    color: #ecfdf5;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #091d13;
+    border-color: var(--accent-green);
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+}
+
+.form-control::placeholder {
+    color: #6ee7b7;
+    opacity: 0.55;
+}
+
+.btn-emerald {
+    background-color: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #032012;
+    font-weight: 700;
+}
+
+.btn-emerald:hover {
+    background-color: var(--accent-green-hover);
+    border-color: var(--accent-green-hover);
+    color: #ffffff;
+}
+
+.table-emerald {
+    --bs-table-bg: #0d2117;
+    --bs-table-striped-bg: #10281c;
+    --bs-table-hover-bg: #163626;
+    --bs-table-color: #ecfdf5;
+    --bs-table-border-color: #1f4d36;
+}
+
+.table-emerald thead th {
+    background-color: #063722;
+    color: #6ee7b7;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--accent-green);
+}
+
+.tracking-badge {
+    font-family: 'Consolas', monospace;
+    background-color: #064e3b;
+    color: #6ee7b7;
+    border: 1px solid #10b981;
+    padding: 0.25rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-green);
+    color: var(--text-main);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-emerald);
+}
