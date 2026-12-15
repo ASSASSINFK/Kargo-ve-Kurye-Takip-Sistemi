@@ -82,3 +82,21 @@ BEGIN
     END
 END;
 GO
+-- 4. STORED PROCEDURE
+CREATE OR ALTER PROCEDURE sp_KargoSil
+    @ShipmentID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRANSACTION;
+    BEGIN TRY
+        DELETE FROM Tracking_Logs WHERE ShipmentID = @ShipmentID;
+        DELETE FROM Sendungen WHERE ShipmentID = @ShipmentID;
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH
+END;
+GO

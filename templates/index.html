@@ -168,6 +168,9 @@
                                     onclick="openUpdateModal('{{ k.ShipmentID }}', '{{ k.TrackingNumber }}')">
                                 Hareket Ekle
                             </button>
+                            <form method="POST" action="/kargo-sil/{{ k.ShipmentID }}" class="d-inline" onsubmit="return confirm('{{ k.TrackingNumber }} numaralı kargoyu silmek istediğine emin misin?');">
+    <button type="submit" class="btn btn-sm btn-outline-danger ms-1">Sil</button>
+</form>
                         </td>
                     </tr>
                     {% endfor %}

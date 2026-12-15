@@ -248,6 +248,21 @@ def raporlar():
         durum_raporu=durum_raporu,
         kurye_raporu=kurye_raporu
     )
+    
+@app.route("/kargo-sil/<int:shipment_id>", methods=["POST"])
+def kargo_sil(shipment_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("EXEC sp_KargoSil ?", (shipment_id,))
+        conn.commit()
+        flash("Kargo kaydı ve hareket geçmişi veritabanından silindi.", "warning")
+    except pyodbc.Error as e:
+        conn.rollback()
+        flash(f"Silme hatası: {e.args[1]}", "danger")
+    finally:
+        conn.close()
 
+    return redirect(url_for("index"))
 if __name__ == "__main__":
     app.run(debug=True)
