@@ -20,7 +20,7 @@ Sistem, gereksiz veri tekrarını önleyecek şekilde (normalize) tasarlanmışt
 - **4. Hafta:** "yeni kargo ekleme ve durum güncelleme özellikleri eklendi"
 - **5. Hafta:** "Müşteri ve kurye yönetimi, raporlama ve hareket geçmişi sayfaları eklendi"
 - **6. Hafta:** "SQL View, Trigger, kargo silme prosedürü ve dokümantasyon tamamlandı"
-- **7. Hafta:** 
+- **7. Hafta:** "SQL View, Trigger, kargo silme prosedürü, Hub & Ülkeler sayfası ve dokümantasyon tamamlandı aktualisierlendi"
 - **8. Hafta:** 
 - **9. Hafta:** 
 - **10. Hafta:** 
