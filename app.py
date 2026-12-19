@@ -264,5 +264,75 @@ def kargo_sil(shipment_id):
         conn.close()
 
     return redirect(url_for("index"))
+
+@app.route("/hublar", methods=["GET", "POST"])
+def hublar():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+        form_tipi = request.form.get("form_tipi")
+        try:
+            if form_tipi == "ulke":
+                cursor.execute(
+                    "INSERT INTO Laender (IsoCode, CountryName) VALUES (?, ?)",
+                    (
+                        request.form["iso_code"].strip().upper(),
+                        request.form["country_name"].strip()
+                    )
+                )
+                conn.commit()
+                flash("Yeni ülke kaydı (Laender) eklendi.", "success")
+            elif form_tipi == "hub":
+                cursor.execute(
+                    "INSERT INTO Hubs (HubName, IsoCode) VALUES (?, ?)",
+                    (
+                        request.form["hub_name"].strip(),
+                        request.form["iso_code"]
+                    )
+                )
+                conn.commit()
+                flash("Yeni aktarma merkezi (Hubs) eklendi.", "success")
+        except pyodbc.Error as e:
+            conn.rollback()
+            flash(f"Kayıt hatası: {e.args[1]}", "danger")
+        finally:
+            conn.close()
+
+        return redirect(url_for("hublar"))
+
+    cursor.execute("""
+        SELECT
+            h.HubID,
+            h.HubName,
+            h.IsoCode,
+            l.CountryName,
+            COUNT(tl.LogID) AS IslemSayisi
+        FROM Hubs h
+        LEFT JOIN Laender l ON h.IsoCode = l.IsoCode
+        LEFT JOIN Tracking_Logs tl ON h.HubID = tl.HubID
+        GROUP BY h.HubID, h.HubName, h.IsoCode, l.CountryName
+        ORDER BY h.HubID DESC
+    """)
+    hub_listesi = cursor.fetchall()
+
+    cursor.execute("SELECT IsoCode, CountryName FROM Laender ORDER BY CountryName")
+    ulkeler = cursor.fetchall()
+
+    cursor.execute("SELECT StatusCodeID, Description FROM Statuscodes ORDER BY StatusCodeID")
+    durumlar = cursor.fetchall()
+
+    cursor.execute("SELECT TypeID, TypeName FROM Sendungsarten ORDER BY TypeID")
+    turler = cursor.fetchall()
+
+    conn.close()
+    return render_template(
+        "hublar.html",
+        hublar=hub_listesi,
+        ulkeler=ulkeler,
+        durumlar=durumlar,
+        turler=turler
+    )
+    
 if __name__ == "__main__":
     app.run(debug=True)
